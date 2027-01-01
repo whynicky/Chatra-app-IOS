@@ -240,8 +240,9 @@ Future<void> openChangePassword(BuildContext context) async {
     backgroundColor: Colors.transparent,
     builder: (_) => const ChangePasswordSheet(),
   );
-  if (result == true && context.mounted)
+  if (result == true && context.mounted) {
     showToast(context, l.t('password_changed'));
+  }
 }
 
 Future<void> openDeleteAccount(BuildContext context) async {
@@ -252,8 +253,9 @@ Future<void> openDeleteAccount(BuildContext context) async {
     backgroundColor: Colors.transparent,
     builder: (_) => const DeleteAccountSheet(),
   );
-  if (deleted == true && context.mounted)
+  if (deleted == true && context.mounted) {
     showToast(context, l.t('account_deleted'));
+  }
 }
 
 class ChangePasswordSheet extends StatefulWidget {

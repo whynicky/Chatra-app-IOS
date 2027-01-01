@@ -69,9 +69,10 @@ class _AiLimitsScreenState extends State<AiLimitsScreen> {
     // Если цифры на экране уже были, они остаются — но молча оставить их
     // значит соврать, что обновление прошло. Тост сообщает, что показано
     // старое значение.
-    if (hadData)
+    if (hadData) {
       showToast(context, context.read<L10n>().t('connection_error'),
           error: true);
+    }
   }
 
   Future<void> _refresh() async {

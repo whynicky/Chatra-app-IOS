@@ -21,20 +21,21 @@ migrate_working_dir/
 *.iws
 .idea/
 
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
-#.vscode/
+.vscode/
+.fleet/
 
 # Flutter/Dart/Pub related
 **/doc/api/
 **/ios/Flutter/.last_build_id
 .dart_tool/
 .flutter-plugins-dependencies
+.packages
 .pub-cache/
 .pub/
 /build/
 /coverage/
+.fvm/flutter_sdk
+.melos_tool/
 
 # Symbolication related
 app.*.symbols
@@ -57,6 +58,9 @@ android/key.properties
 # iOS
 ios/Pods/
 ios/.symlinks/
+**/xcuserdata/
+*.xcuserstate
+DerivedData/
 # ВНИМАНИЕ: ios/Podfile.lock НЕ игнорируем — без него версии CocoaPods
 # не зафиксированы и сборки на разных машинах/в CI расходятся.
 
@@ -65,3 +69,34 @@ ios/.symlinks/
 .claude/skills/
 *.md.save
 .claude/worktrees
+
+# Test/deployment reports and temporary files
+test-results/
+playwright-report/
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/
+fastlane/test_output/
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+*.pid
+*.swo
+*~
+._*
+Thumbs.db
+
+# Local AI/agent tooling and machine-specific cloud state
+.agents/
+.claude/
+.codex/
+.aws/
+.firebase/
+
+# Signing/provisioning files supplied by CI or the developer machine
+*.p8
+*.p12
+*.pfx
+*.mobileprovision

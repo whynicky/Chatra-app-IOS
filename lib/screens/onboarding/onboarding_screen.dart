@@ -1,6 +1,5 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../models/annotation.dart';
@@ -525,7 +524,7 @@ class _CheckMock extends StatelessWidget {
         Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
           _bar(context, 38, h: 24),
           const SizedBox(width: 5),
-          Text('/100', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: C.text4)),
+          const Text('/100', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: C.text4)),
           const Spacer(),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
@@ -533,10 +532,10 @@ class _CheckMock extends StatelessWidget {
               gradient: LinearGradient(colors: [secondary, primary]),
               borderRadius: BorderRadius.circular(100),
             ),
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
-              const Icon(CupertinoIcons.sparkles, size: 11, color: Colors.white),
-              const SizedBox(width: 4),
-              const Text('Chatra AI',
+            child: const Row(mainAxisSize: MainAxisSize.min, children: [
+              Icon(CupertinoIcons.sparkles, size: 11, color: Colors.white),
+              SizedBox(width: 4),
+              Text('Chatra AI',
                   style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: Colors.white)),
             ]),
           ),

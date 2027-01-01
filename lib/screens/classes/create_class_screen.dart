@@ -183,8 +183,9 @@ class _CreateClassScreenState extends State<CreateClassScreen> {
                     icon: const Icon(CupertinoIcons.xmark, size: 20),
                     tooltip: 'Закрыть',
                     onPressed: () async {
-                      if (await _confirmDiscard() && context.mounted)
+                      if (await _confirmDiscard() && context.mounted) {
                         Navigator.pop(context);
+                      }
                     },
                   ),
                   Expanded(

@@ -234,10 +234,8 @@ void main() {
         (tester) async {
       await tester.pumpWidget(wrap(CoverAppearance(
         color: 'blue',
-        icon: 'sigma',
         classId: null,
         onColorChanged: (_) {},
-        onIconChanged: (_) {},
         onGenerate: () {},
       )));
       await tester.pump();
@@ -245,17 +243,14 @@ void main() {
       // classId == null — предмет ещё не создан, генерировать нечему.
       expect(find.text('Сгенерировать обложку'), findsNothing);
       expect(find.text('Цвет'), findsOneWidget);
-      expect(find.text('Иконка'), findsOneWidget);
     });
 
     testWidgets('у созданного предмета показывает кнопку генерации',
         (tester) async {
       await tester.pumpWidget(wrap(CoverAppearance(
         color: 'blue',
-        icon: 'sigma',
         classId: 7,
         onColorChanged: (_) {},
-        onIconChanged: (_) {},
         onGenerate: () {},
       )));
       await tester.pump();
@@ -267,12 +262,10 @@ void main() {
         (tester) async {
       await tester.pumpWidget(wrap(CoverAppearance(
         color: 'blue',
-        icon: 'sigma',
         classId: 7,
         coverUrl: 'https://cdn.test/materials/covers/cover_x.webp',
         coverSource: 'ai',
         onColorChanged: (_) {},
-        onIconChanged: (_) {},
         onGenerate: () {},
       )));
       await tester.pump();
@@ -285,11 +278,9 @@ void main() {
       var generateCalls = 0;
       await tester.pumpWidget(wrap(CoverAppearance(
         color: 'blue',
-        icon: 'sigma',
         classId: 7,
         generating: true,
         onColorChanged: (_) {},
-        onIconChanged: (_) {},
         onGenerate: () => generateCalls++,
       )));
       await tester.pump();
@@ -303,11 +294,9 @@ void main() {
     testWidgets('показывает ошибку генерации', (tester) async {
       await tester.pumpWidget(wrap(CoverAppearance(
         color: 'blue',
-        icon: 'sigma',
         classId: 7,
         error: 'Не удалось сгенерировать обложку.',
         onColorChanged: (_) {},
-        onIconChanged: (_) {},
         onGenerate: () {},
       )));
       await tester.pump();
@@ -318,12 +307,10 @@ void main() {
     testWidgets('фолбэк-обложка без ИИ не показывает никаких предупреждений', (tester) async {
       await tester.pumpWidget(wrap(CoverAppearance(
         color: 'blue',
-        icon: 'sigma',
         classId: 7,
         coverUrl: 'https://cdn.test/materials/covers/cover_x.webp',
         coverSource: 'fallback',
         onColorChanged: (_) {},
-        onIconChanged: (_) {},
         onGenerate: () {},
       )));
       await tester.pump();
@@ -333,92 +320,12 @@ void main() {
       expect(find.textContaining('без ИИ'), findsNothing);
     });
 
-    testWidgets('по умолчанию показывает одну полоску символов', (tester) async {
-      // Сорок пять плиток разворачивали форму на несколько экранов: название
-      // предмета и кнопка сохранения уезжали за пределы видимости.
-      await tester.pumpWidget(wrap(CoverAppearance(
-        color: 'blue',
-        icon: 'sigma',
-        classId: null,
-        onColorChanged: (_) {},
-        onIconChanged: (_) {},
-        onGenerate: () {},
-      )));
-      await tester.pump();
-
-      final shown = kFallbackCoverOptions.icons
-          .where((i) => find.bySemanticsLabel(coverIconLabel(i.id, 'RU')).evaluate().isNotEmpty)
-          .length;
-      expect(shown, 6);
-      expect(find.textContaining('Все иконки'), findsOneWidget);
-    });
-
-    testWidgets('кнопка раскрывает весь список секциями', (tester) async {
-      await tester.pumpWidget(wrap(CoverAppearance(
-        color: 'blue',
-        icon: 'sigma',
-        classId: null,
-        onColorChanged: (_) {},
-        onIconChanged: (_) {},
-        onGenerate: () {},
-      )));
-      await tester.pump();
-
-      await tester.tap(find.textContaining('Все иконки'));
-      await tester.pump();
-
-      expect(find.text('ТОЧНЫЕ НАУКИ'), findsOneWidget);
-      expect(find.text('IT И ИНЖЕНЕРИЯ'), findsOneWidget);
-      expect(find.text('Свернуть'), findsOneWidget);
-      // Символ из дальней секции теперь доступен для выбора.
-      expect(find.bySemanticsLabel(coverIconLabel('chef', 'RU')), findsOneWidget);
-    });
-
-    testWidgets('символ из дальней секции показан в свёрнутой полоске',
-        (tester) async {
-      // Выбранный символ обязан быть виден (иначе при редактировании предмета
-      // непонятно, что выбрано), но раскрывать ради этого весь список нельзя:
-      // на создании класса дефолтный символ тоже лежит вне первой полоски.
-      await tester.pumpWidget(wrap(CoverAppearance(
-        color: 'blue',
-        icon: 'chef',
-        classId: null,
-        onColorChanged: (_) {},
-        onIconChanged: (_) {},
-        onGenerate: () {},
-      )));
-      await tester.pump();
-
-      expect(find.text('Свернуть'), findsNothing);
-      expect(find.bySemanticsLabel(coverIconLabel('chef', 'RU')), findsOneWidget);
-    });
-
-    testWidgets('на создании класса список символов свёрнут', (tester) async {
-      await tester.pumpWidget(wrap(CoverAppearance(
-        color: kFallbackCoverOptions.defaultColor,
-        icon: kFallbackCoverOptions.defaultIcon,
-        classId: null,
-        onColorChanged: (_) {},
-        onIconChanged: (_) {},
-        onGenerate: () {},
-      )));
-      await tester.pump();
-
-      expect(find.text('Свернуть'), findsNothing);
-      // Дефолтный символ виден, хотя в общем списке он далеко не первый.
-      expect(find.bySemanticsLabel(coverIconLabel(kFallbackCoverOptions.defaultIcon, 'RU')),
-          findsOneWidget);
-    });
-
-    testWidgets('выбор цвета и иконки уходит наверх', (tester) async {
+    testWidgets('выбор цвета уходит наверх', (tester) async {
       String? pickedColor;
-      String? pickedIcon;
       await tester.pumpWidget(wrap(CoverAppearance(
         color: 'blue',
-        icon: 'sigma',
         classId: null,
         onColorChanged: (v) => pickedColor = v,
-        onIconChanged: (v) => pickedIcon = v,
         onGenerate: () {},
       )));
       await tester.pump();
@@ -426,10 +333,6 @@ void main() {
       await tester.tap(find.bySemanticsLabel('purple'));
       await tester.pump();
       expect(pickedColor, 'purple');
-
-      await tester.tap(find.bySemanticsLabel(coverIconLabel('atom', 'RU')));
-      await tester.pump();
-      expect(pickedIcon, 'atom');
     });
   });
 }

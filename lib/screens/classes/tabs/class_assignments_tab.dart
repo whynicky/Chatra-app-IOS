@@ -273,10 +273,11 @@ class _ClassAssignmentsTabState extends State<ClassAssignmentsTab> {
   @override
   Widget build(BuildContext context) {
     final l = context.read<L10n>();
-    if (widget.isLoading)
+    if (widget.isLoading) {
       return Center(
           child: CupertinoActivityIndicator(
               radius: 13, color: Theme.of(context).colorScheme.primary));
+    }
     final surface = Theme.of(context).colorScheme.surface;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final avg = (widget.rating['avg_score'] ?? 0).round();
@@ -826,8 +827,9 @@ class _ClassAssignmentsTabState extends State<ClassAssignmentsTab> {
                   stopCheckSteps();
                   return;
                 }
-                if (checkStepIdx < _checkSteps.length - 1)
+                if (checkStepIdx < _checkSteps.length - 1) {
                   setS(() => checkStepIdx++);
+                }
               });
             }
 
@@ -1200,8 +1202,9 @@ class _ClassAssignmentsTabState extends State<ClassAssignmentsTab> {
                                                             ? criteria
                                                             : null,
                                                   );
-                                              if (!mounted || !ctx.mounted)
+                                              if (!mounted || !ctx.mounted) {
                                                 return;
+                                              }
                                               setS(() {
                                                 selectedSub = {
                                                   ...selectedSub,
@@ -1215,8 +1218,9 @@ class _ClassAssignmentsTabState extends State<ClassAssignmentsTab> {
                                               showToast(context,
                                                   '${l.t('grade_saved')}: ${updatedGrade['score']} / $assignmentMaxScore');
                                             } catch (e) {
-                                              if (!mounted || !ctx.mounted)
+                                              if (!mounted || !ctx.mounted) {
                                                 return;
+                                              }
                                               setS(() => grading = false);
                                               showToast(
                                                   context, l.t('grade_error'),
@@ -1283,14 +1287,16 @@ class _ClassAssignmentsTabState extends State<ClassAssignmentsTab> {
                                                 final result = await context
                                                     .read<ApiService>()
                                                     .aiGrade(selectedSub['id']);
-                                                if (!mounted || !ctx.mounted)
+                                                if (!mounted || !ctx.mounted) {
                                                   return;
+                                                }
                                                 final updated = await context
                                                     .read<ApiService>()
                                                     .getSubmission(
                                                         selectedSub['id']);
-                                                if (!mounted || !ctx.mounted)
+                                                if (!mounted || !ctx.mounted) {
                                                   return;
+                                                }
                                                 setS(() {
                                                   selectedSub = updated;
                                                   grading = false;
@@ -1303,8 +1309,9 @@ class _ClassAssignmentsTabState extends State<ClassAssignmentsTab> {
                                                             'needs_review_toast')
                                                         : l.t('regraded'));
                                               } catch (e) {
-                                                if (!mounted || !ctx.mounted)
+                                                if (!mounted || !ctx.mounted) {
                                                   return;
+                                                }
                                                 setS(() => grading = false);
                                                 final msg = e
                                                         .toString()
@@ -1386,14 +1393,16 @@ class _ClassAssignmentsTabState extends State<ClassAssignmentsTab> {
                                                 final result = await context
                                                     .read<ApiService>()
                                                     .aiGrade(selectedSub['id']);
-                                                if (!mounted || !ctx.mounted)
+                                                if (!mounted || !ctx.mounted) {
                                                   return;
+                                                }
                                                 final updated = await context
                                                     .read<ApiService>()
                                                     .getSubmission(
                                                         selectedSub['id']);
-                                                if (!mounted || !ctx.mounted)
+                                                if (!mounted || !ctx.mounted) {
                                                   return;
+                                                }
                                                 setS(() {
                                                   selectedSub = updated;
                                                   grading = false;
@@ -1406,8 +1415,9 @@ class _ClassAssignmentsTabState extends State<ClassAssignmentsTab> {
                                                             'needs_review_toast')
                                                         : l.t('graded_ok'));
                                               } catch (e) {
-                                                if (!mounted || !ctx.mounted)
+                                                if (!mounted || !ctx.mounted) {
                                                   return;
+                                                }
                                                 setS(() => grading = false);
                                                 final msg = e
                                                         .toString()
@@ -1548,8 +1558,9 @@ class _ClassAssignmentsTabState extends State<ClassAssignmentsTab> {
                                             await context
                                                 .read<ApiService>()
                                                 .aiGrade(s['id']);
-                                            if (!mounted || !ctx.mounted)
+                                            if (!mounted || !ctx.mounted) {
                                               return;
+                                            }
                                             setS(() => gradingDone++);
                                           } catch (_) {}
                                         }
@@ -1562,13 +1573,15 @@ class _ClassAssignmentsTabState extends State<ClassAssignmentsTab> {
                                           subs.clear();
                                           subs.addAll(updated);
                                         } catch (_) {}
-                                        if (mounted && ctx.mounted)
+                                        if (mounted && ctx.mounted) {
                                           setS(() {
                                             gradingAll = false;
                                           });
-                                        if (mounted)
+                                        }
+                                        if (mounted) {
                                           showToast(context,
                                               '${l.t('grade_progress')} $gradingDone / $gradingTotal');
+                                        }
                                       },
                                 style: ElevatedButton.styleFrom(
                                   padding:
@@ -1633,8 +1646,9 @@ class _ClassAssignmentsTabState extends State<ClassAssignmentsTab> {
                         padding: const EdgeInsets.all(20),
                         itemCount: gradeHeaders.length + filtered.length,
                         itemBuilder: (ctx, index) {
-                          if (index < gradeHeaders.length)
+                          if (index < gradeHeaders.length) {
                             return gradeHeaders[index];
+                          }
                           final s = filtered[index - gradeHeaders.length];
                           final name = (s['student_name'] ??
                                   s['student_email'] ??

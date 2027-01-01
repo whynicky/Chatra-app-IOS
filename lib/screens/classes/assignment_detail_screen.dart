@@ -143,11 +143,13 @@ class _AssignmentDetailScreenState extends State<AssignmentDetailScreen> {
               .where((s) => s.isNotEmpty)
               .toList();
         }
-        if (decoded is String && decoded.isNotEmpty)
+        if (decoded is String && decoded.isNotEmpty) {
           return [api.fixUrl(decoded)];
+        }
       } catch (_) {}
-      if (raw.startsWith('http') || raw.startsWith('/'))
+      if (raw.startsWith('http') || raw.startsWith('/')) {
         return [api.fixUrl(raw)];
+      }
     }
     return [];
   }
@@ -211,8 +213,9 @@ class _AssignmentDetailScreenState extends State<AssignmentDetailScreen> {
       addAll(_parseFileUrls(src['file_urls']));
       addAll(_parseFileUrls(src['files']));
       addAll(_parseFileUrls(src['attachments']));
-      if (src['file_url'] != null)
+      if (src['file_url'] != null) {
         addAll([context.read<ApiService>().fixUrl(src['file_url'].toString())]);
+      }
       if (src['description'] != null) {
         addAll(_extractFilesFromText(src['description'].toString()));
       }
@@ -243,11 +246,12 @@ class _AssignmentDetailScreenState extends State<AssignmentDetailScreen> {
         if (url == null) throw _UploadFailure(pf.name);
         fileUrls.add(
             '${encodeUploadedFileUrl(url.toString())}#${Uri.encodeComponent(pf.name)}');
-        if (mounted)
+        if (mounted) {
           setState(() {
             _uploadedNames.add(pf.name);
             _uploadingName = null;
           });
+        }
       }
       await api.submitAssignment(a['id'], {
         if (_tc.text.trim().isNotEmpty) 'text_content': _tc.text.trim(),
@@ -315,11 +319,12 @@ class _AssignmentDetailScreenState extends State<AssignmentDetailScreen> {
   List<Map<String, dynamic>> _rubricCriteria() {
     try {
       final decoded = jsonDecode(a['criteria']?.toString() ?? '[]');
-      if (decoded is List)
+      if (decoded is List) {
         return decoded
             .cast<Map>()
             .map((e) => e.cast<String, dynamic>())
             .toList();
+      }
     } catch (_) {}
     return [];
   }
@@ -450,8 +455,9 @@ class _AssignmentDetailScreenState extends State<AssignmentDetailScreen> {
                               ?.toString()) ??
                           '');
                   final allFiles = _extractAssignmentFiles(a, detailA);
-                  if (descText.isEmpty && !isLoading && allFiles.isEmpty)
+                  if (descText.isEmpty && !isLoading && allFiles.isEmpty) {
                     return const SizedBox.shrink();
+                  }
 
                   return Padding(
                     padding: const EdgeInsets.only(bottom: 16),
@@ -920,12 +926,13 @@ class _AssignmentDetailScreenState extends State<AssignmentDetailScreen> {
     if (chunks.isEmpty) return const SizedBox.shrink();
     final withDividers = <Widget>[];
     for (var i = 0; i < chunks.length; i++) {
-      if (i > 0)
+      if (i > 0) {
         withDividers.add(Container(
             width: 1,
             height: 28,
             margin: const EdgeInsets.symmetric(horizontal: 14),
             color: detailBorder(context)));
+      }
       withDividers.add(chunks[i]);
     }
     return Container(

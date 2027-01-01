@@ -18,17 +18,17 @@ void main() {
                 title: 'Laboratory work No 1 (1).docx',
                 cancelLabel: 'Отмена',
                 actions: [
-                  AppActionSheetAction(
+                  const AppActionSheetAction(
                     icon: Icons.bookmark_border,
                     label: 'Мои выделения',
                     onTap: _noop,
                   ),
-                  AppActionSheetAction(
+                  const AppActionSheetAction(
                     icon: Icons.grid_view_outlined,
                     label: 'Страницы',
                     onTap: _noop,
                   ),
-                  AppActionSheetAction(
+                  const AppActionSheetAction(
                     icon: Icons.delete_outline,
                     label: 'Удалить',
                     destructive: true,

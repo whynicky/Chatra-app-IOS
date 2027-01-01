@@ -399,8 +399,9 @@ class _AiConversationViewState extends State<AiConversationView> {
         // Корректирующий джамп: если контент (картинки/markdown) доразметился
         // уже после первого прыжка, maxScrollExtent мог вырасти.
         Future.delayed(const Duration(milliseconds: 120), () {
-          if (_scroll.hasClients)
+          if (_scroll.hasClients) {
             _scroll.jumpTo(_scroll.position.maxScrollExtent);
+          }
         });
         return;
       }

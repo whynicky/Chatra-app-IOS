@@ -549,8 +549,9 @@ void main() {
       await tester.pump(const Duration(milliseconds: 120));
       expect(tester.takeException(), isNull,
           reason: 'экран сломался на прокрутке');
-      if (find.text('КУДА УХОДЯТ ТОКЕНЫ').evaluate().isNotEmpty)
+      if (find.text('КУДА УХОДЯТ ТОКЕНЫ').evaluate().isNotEmpty) {
         sawKinds = true;
+      }
     }
     expect(sawKinds, isTrue,
         reason: 'разбивка по видам расхода не отрисовалась');

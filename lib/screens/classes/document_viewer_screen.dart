@@ -952,8 +952,9 @@ class _DocumentViewerScreenState extends State<DocumentViewerScreen>
       if (mounted) {
         setState(() {
           _annotations = before;
-          if (saved != null && _selectedSaved?.id == a.id)
+          if (saved != null && _selectedSaved?.id == a.id) {
             _selectedSaved = saved;
+          }
         });
         showToast(context, context.read<L10n>().t('hl_save_failed'),
             error: true);

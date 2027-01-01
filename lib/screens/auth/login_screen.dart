@@ -198,7 +198,6 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
           )),
 
-          Positioned(top: 8, left: 16, child: _BackButton(onTap: () => context.read<OrgProvider>().clear())),
         ])),
       ]),
     );
@@ -207,27 +206,4 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget _fieldLabel(String s) => Padding(
     padding: const EdgeInsets.only(bottom: 7, left: 2),
     child: Text(s, style: Theme.of(context).textTheme.titleSmall!.copyWith(color: C.text3)));
-}
-
-class _BackButton extends StatelessWidget {
-  final VoidCallback onTap;
-  const _BackButton({required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    return Tappable(
-      onTap: onTap,
-      label: 'Назад',
-      child: Container(
-        width: 38, height: 38,
-        decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.surface,
-          shape: BoxShape.circle,
-          boxShadow: softShadow(isDark),
-        ),
-        child: Icon(CupertinoIcons.chevron_left, size: 18, color: adaptiveText1(context)),
-      ),
-    );
-  }
 }

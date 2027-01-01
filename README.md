@@ -90,6 +90,8 @@ lib/
 
 ---
 
+API_URL=https://api.chatra.aican.cloud ./scripts/run_device_release.sh
+
 <div align="center">
   <sub>© 2026 Chatra. All rights reserved.</sub>
 </div>

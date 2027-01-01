@@ -260,6 +260,7 @@ class _ClassDetailState extends State<ClassDetailScreen>
     var cancelled = false;
     var dialogClosed = false;
     final cancelToken = CancelToken();
+    final rootNavigator = Navigator.of(ctx, rootNavigator: true);
     StateSetter? setDialog;
     showCupertinoDialog(
       context: ctx,
@@ -327,7 +328,9 @@ class _ClassDetailState extends State<ClassDetailScreen>
         dialogClosed = true;
         if (!cancelToken.isCancelled) cancelToken.cancel('aborted');
         try {
-          Navigator.of(ctx, rootNavigator: true).pop();
+          if (rootNavigator.mounted && rootNavigator.canPop()) {
+            rootNavigator.pop();
+          }
         } catch (_) {}
       }
 
@@ -372,7 +375,9 @@ class _ClassDetailState extends State<ClassDetailScreen>
         // скачивания — закрываем через корневой навигатор.
         dialogClosed = true;
         try {
-          Navigator.of(ctx, rootNavigator: true).pop();
+          if (rootNavigator.mounted && rootNavigator.canPop()) {
+            rootNavigator.pop();
+          }
         } catch (_) {}
         return;
       }
@@ -396,7 +401,9 @@ class _ClassDetailState extends State<ClassDetailScreen>
       if (!mounted || cancelled) {
         dialogClosed = true;
         try {
-          Navigator.of(ctx, rootNavigator: true).pop();
+          if (rootNavigator.mounted && rootNavigator.canPop()) {
+            rootNavigator.pop();
+          }
         } catch (_) {}
         return;
       }
@@ -831,15 +838,17 @@ class _ClassDetailState extends State<ClassDetailScreen>
             final v = await context
                 .read<ApiService>()
                 .getAssignmentVariants(assignmentId);
-            if (ctx.mounted)
+            if (ctx.mounted) {
               setS(() {
                 variants = v;
               });
+            }
           } catch (_) {
-            if (ctx.mounted)
+            if (ctx.mounted) {
               setS(() {
                 variants = [];
               });
+            }
           }
         }
 
@@ -903,7 +912,9 @@ class _ClassDetailState extends State<ClassDetailScreen>
                                             : () async {
                                                 if (variantTitleC.text
                                                     .trim()
-                                                    .isEmpty) return;
+                                                    .isEmpty) {
+                                                  return;
+                                                }
                                                 setS(() => adding = true);
                                                 try {
                                                   await context
@@ -922,12 +933,14 @@ class _ClassDetailState extends State<ClassDetailScreen>
                                                   setS(() => adding = false);
                                                   await load();
                                                 } catch (_) {
-                                                  if (ctx.mounted)
+                                                  if (ctx.mounted) {
                                                     setS(() => adding = false);
-                                                  if (mounted && ctx.mounted)
+                                                  }
+                                                  if (mounted && ctx.mounted) {
                                                     showToast(
                                                         context, l.t('error'),
                                                         error: true);
+                                                  }
                                                 }
                                               },
                                         icon: adding
@@ -1024,21 +1037,25 @@ class _ClassDetailState extends State<ClassDetailScreen>
                                                                 l.t('cancel'));
                                                     if (ok != true ||
                                                         !mounted ||
-                                                        !ctx.mounted) return;
+                                                        !ctx.mounted) {
+                                                      return;
+                                                    }
                                                     try {
                                                       await context
                                                           .read<ApiService>()
                                                           .deleteAssignmentVariant(
                                                               assignmentId,
                                                               vid);
-                                                      if (ctx.mounted)
+                                                      if (ctx.mounted) {
                                                         await load();
+                                                      }
                                                     } catch (_) {
                                                       if (mounted &&
-                                                          ctx.mounted)
+                                                          ctx.mounted) {
                                                         showToast(context,
                                                             l.t('error'),
                                                             error: true);
+                                                      }
                                                     }
                                                   },
                                                   label: 'Удалить вариант',
@@ -1152,8 +1169,9 @@ class _ClassDetailState extends State<ClassDetailScreen>
                             error: coverError,
                             onColorChanged: (v) => setS(() => coverColor = v),
                             onGenerate: () async {
-                              if (generatingCover)
+                              if (generatingCover) {
                                 return; // защита от двойного нажатия
+                              }
                               final api = context.read<ApiService>();
                               // Базлайн ДО запроса: по нему узнаём результат, если сам
                               // POST упал, а серверная генерация при этом продолжилась.
@@ -1178,8 +1196,9 @@ class _ClassDetailState extends State<ClassDetailScreen>
                                           coverImage;
                                   coverSource = res['cover_source'] as String?;
                                 });
-                                if (mounted)
+                                if (mounted) {
                                   _applyClassUpdate({..._meta, ...res});
+                                }
                               } catch (e) {
                                 if (!ctx.mounted) return;
                                 final dioE = e is DioException ? e : null;
@@ -1218,15 +1237,17 @@ class _ClassDetailState extends State<ClassDetailScreen>
                                     coverSource =
                                         recovered['cover_source'] as String?;
                                   });
-                                  if (mounted)
+                                  if (mounted) {
                                     _applyClassUpdate({..._meta, ...recovered});
+                                  }
                                 } else {
                                   setS(() => coverError =
                                       l.t('cover_generate_failed'));
                                 }
                               } finally {
-                                if (ctx.mounted)
+                                if (ctx.mounted) {
                                   setS(() => generatingCover = false);
+                                }
                               }
                             },
                           ),
@@ -1284,8 +1305,9 @@ class _ClassDetailState extends State<ClassDetailScreen>
                                             coverColor: coverColor,
                                             coverIcon: coverIcon);
                                         if (!mounted || !ctx.mounted) return;
-                                        if (appearanceChanged)
+                                        if (appearanceChanged) {
                                           _evictCoverCache();
+                                        }
                                         if (!mounted || !ctx.mounted) return;
                                         Navigator.pop(ctx);
                                         _applyClassUpdate(updated);
@@ -1385,8 +1407,9 @@ class _ClassDetailState extends State<ClassDetailScreen>
                                       setS(() => codeCopied = true);
                                       Future.delayed(const Duration(seconds: 2),
                                           () {
-                                        if (ctx.mounted)
+                                        if (ctx.mounted) {
                                           setS(() => codeCopied = false);
+                                        }
                                       });
                                     },
                                     child: Container(
@@ -1489,11 +1512,13 @@ class _ClassDetailState extends State<ClassDetailScreen>
                                                     v ? 'yearly' : 'manual'
                                               });
                                         } catch (_) {
-                                          if (ctx.mounted)
+                                          if (ctx.mounted) {
                                             setS(() => rotationYearly = !v);
+                                          }
                                         }
-                                        if (ctx.mounted)
+                                        if (ctx.mounted) {
                                           setS(() => savingRotation = false);
+                                        }
                                       },
                                 title: Text(l.t('yearly_rotation'),
                                     style: const TextStyle(

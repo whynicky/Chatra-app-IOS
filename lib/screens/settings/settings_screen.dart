@@ -229,8 +229,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                                         () => _saving = true);
                                                     await auth
                                                         .updateProfile(name);
-                                                    if (!context.mounted)
+                                                    if (!context.mounted) {
                                                       return;
+                                                    }
                                                     setState(
                                                         () => _saving = false);
                                                     showToast(

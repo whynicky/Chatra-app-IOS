@@ -369,8 +369,8 @@ class _CohortDeadlinesScreenState extends State<CohortDeadlinesScreen> {
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 6),
         child: Row(children: [
-          Icon(CupertinoIcons.checkmark_seal_fill,
-              size: 14, color: const Color(0xFF2EBD6F)),
+          const Icon(CupertinoIcons.checkmark_seal_fill,
+              size: 14, color: Color(0xFF2EBD6F)),
           const SizedBox(width: 6),
           Text(l.t('cd_no_drafts'),
               style: TextStyle(

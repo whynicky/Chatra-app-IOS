@@ -6,7 +6,7 @@ import '../theme/app_theme.dart';
 enum OrgType { university, school }
 
 class OrgProvider extends ChangeNotifier {
-  OrgType? _type;
+  OrgType? _type = OrgType.university; // школа временно отключена
   bool _initialized = false;
 
   OrgType? get type => _type;
@@ -31,7 +31,6 @@ class OrgProvider extends ChangeNotifier {
   Future<void> init() async {
     final prefs = await SharedPreferences.getInstance();
     final saved = prefs.getString('org_type');
-    if (saved == 'school') _type = OrgType.school;
     if (saved == 'university') _type = OrgType.university;
     _initialized = true;
     notifyListeners();
@@ -45,7 +44,7 @@ class OrgProvider extends ChangeNotifier {
   }
 
   Future<void> clear() async {
-    _type = null;
+    _type = OrgType.university;
     notifyListeners();
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove('org_type');

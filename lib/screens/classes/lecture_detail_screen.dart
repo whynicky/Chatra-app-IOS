@@ -126,9 +126,10 @@ class _LectureDetailScreenState extends State<LectureDetailScreen> {
       if (mounted) setState(() => _annotations = [..._annotations, created]);
       return created;
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         showToast(context, context.read<L10n>().t('hl_save_failed'),
             error: true);
+      }
       return null;
     }
   }
@@ -145,9 +146,10 @@ class _LectureDetailScreenState extends State<LectureDetailScreen> {
           .read<ApiService>()
           .updateAnnotation(a.id, color: color, comment: comment);
       final updated = Annotation.fromJson(row);
-      if (mounted)
+      if (mounted) {
         setState(() => _annotations =
             _annotations.map((x) => x.id == a.id ? updated : x).toList());
+      }
     } catch (_) {
       if (mounted) {
         setState(() => _annotations = before);
@@ -306,8 +308,9 @@ class _LectureDetailScreenState extends State<LectureDetailScreen> {
     // Пометка всегда ложится на целые слова: палец останавливает выделение там,
     // где остановился, и в тексте оставались обрубки вроде «Инкапсуля».
     final w = snapToWords(widget.content, start, end);
-    if (w.end <= w.start)
+    if (w.end <= w.start) {
       return TextSelection(baseOffset: start, extentOffset: end);
+    }
     return TextSelection(baseOffset: w.start, extentOffset: w.end);
   }
 

@@ -349,8 +349,9 @@ class _AdminState extends State<AdminScreen> {
   List<dynamic> get _filtered {
     final q = _search.trim().toLowerCase();
     final list = _users.where((u) {
-      if (_roleFilter != 'all' && (u['role'] ?? 'student') != _roleFilter)
+      if (_roleFilter != 'all' && (u['role'] ?? 'student') != _roleFilter) {
         return false;
+      }
       if (_onlyBlocked && u['is_active'] != false) return false;
       if (_onlyUnlimited && u['ai_unlimited'] != true) return false;
       if (q.isEmpty) return true;
@@ -1242,7 +1243,9 @@ class _AdminState extends State<AdminScreen> {
   Future<bool> _action(dynamic u, String action) async {
     final api = context.read<ApiService>();
     if (u['id'] == context.read<AuthProvider>().userId &&
-        ['block', 'delete'].contains(action)) return false;
+        ['block', 'delete'].contains(action)) {
+      return false;
+    }
     try {
       switch (action) {
         case 'student':
@@ -1269,8 +1272,9 @@ class _AdminState extends State<AdminScreen> {
       }
       return true;
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         showToast(context, context.read<L10n>().t('error'), error: true);
+      }
       return false;
     }
   }
@@ -1312,11 +1316,12 @@ class _AdminState extends State<AdminScreen> {
                     _load();
                   }
                 } catch (_) {
-                  if (ctx.mounted)
+                  if (ctx.mounted) {
                     setS(() {
                       busy = false;
                       error = l.t('create_user_error');
                     });
+                  }
                 }
               }
 

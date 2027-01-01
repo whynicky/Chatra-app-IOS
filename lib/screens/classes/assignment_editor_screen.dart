@@ -204,8 +204,9 @@ class _AssignmentEditorScreenState extends State<AssignmentEditorScreen> {
         if (path == null) continue;
         final res = await api.uploadFile(path, pf.name);
         final url = res['url'] ?? res['file_url'] ?? res['path'];
-        if (url == null || url.toString().isEmpty)
+        if (url == null || url.toString().isEmpty) {
           throw Exception('upload_failed');
+        }
         uploadedUrls.add(
             '${encodeUploadedFileUrl(url.toString())}#${Uri.encodeComponent(pf.name)}');
       }
@@ -296,8 +297,9 @@ class _AssignmentEditorScreenState extends State<AssignmentEditorScreen> {
             icon: const Icon(CupertinoIcons.xmark),
             tooltip: 'Закрыть',
             onPressed: () async {
-              if (await _confirmDiscard() && context.mounted)
+              if (await _confirmDiscard() && context.mounted) {
                 Navigator.pop(context);
+              }
             },
           ),
         ),
